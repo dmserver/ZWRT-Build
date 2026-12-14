@@ -458,7 +458,7 @@ jobs:
         if: ${{ !inputs.check_only }}
         env:
           # 仓库标识：默认取当前仓库，改名或被人 fork 后会自动跟着变。
-          # 想固定成字面量就改成 REPO_SLUG: 'CheneyLaw/ZWRT-Build'
+          # 想固定成字面量就改成 REPO_SLUG: 'dmserver/ZWRT-Build'
           REPO_SLUG: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -469,7 +469,7 @@ jobs:
           [ -n "${REPO_SLUG:-}" ] || { echo "::error::REPO_SLUG 为空，无法写入仓库标识"; exit 1; }
 
           # 描述行 = LuCI 概览页那一行「固件版本」：
-          #   ImmortalWrt 25.12-SNAPSHOT-261207-2107 · CheneyLaw/ZWRT-Build · r38499-009a677a43
+          #   ImmortalWrt 25.12-SNAPSHOT-261207-2107 · dmserver/ZWRT-Build · r38499-009a677a43
           # %D = 底包名；%V = CONFIG_VERSION_NUMBER（已含编译时间戳，和文件名完全一致）；
           # %C = VERSION_CODE（源码 revision，如 r38499-009a677a43）。
           # 全部用上游模板变量而不是写死字符串：版本号只有 .config 一个源头，不会两处打架。
